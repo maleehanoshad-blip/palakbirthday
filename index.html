@@ -1,0 +1,142 @@
+<!DOCTYPE html>
+<html>
+<head>
+<title>Happy Birthday Palak 🎂</title>
+
+<style>
+body{
+  margin:0;
+  text-align:center;
+  font-family: Arial, sans-serif;
+  background: linear-gradient(135deg,#ff758c,#ff7eb3);
+  overflow:hidden;
+  color:white;
+}
+
+/* main box */
+.container{
+  margin-top:80px;
+}
+
+/* heading */
+h1{
+  font-size:55px;
+}
+
+/* buttons */
+button{
+  padding:15px 30px;
+  font-size:18px;
+  margin:10px;
+  border:none;
+  border-radius:12px;
+  cursor:pointer;
+}
+
+/* message box */
+#messageBox{
+  display:none;
+  width:60%;
+  margin:20px auto;
+  background:white;
+  color:#ff4d6d;
+  padding:20px;
+  border-radius:15px;
+  font-size:18px;
+}
+
+/* balloons */
+.balloon{
+  width:50px;
+  height:60px;
+  border-radius:50%;
+  position:absolute;
+  bottom:-100px;
+  animation: float 6s infinite;
+}
+
+@keyframes float{
+  from{transform:translateY(0);}
+  to{transform:translateY(-120vh);}
+}
+</style>
+</head>
+
+<body>
+
+<!-- background music -->
+<audio id="music" loop>
+  <source src="videoplayback.weba">
+</audio>
+
+<div class="container">
+
+<h1>🎉 Happy Birthday Palak 🎂</h1>
+<h2>You are my amazing friend 💖</h2>
+
+<img src="https://via.placeholder.com/200"
+style="border-radius:20px;margin:20px;">
+
+<br>
+
+<button onclick="playMusic()">🎵 Play Music</button>
+<button onclick="showMessage()">🎁 Surprise Message</button>
+<button onclick="celebrate()">🎉 Celebrate</button>
+
+<!-- paragraph message -->
+<div id="messageBox">
+Happy Birthday Palak 💖✨  
+
+You are such an amazing person and a wonderful friend.  
+May your life always be filled with happiness, success, laughter, and love.  
+Thank you for being such a special part of my life.  
+
+Stay blessed, keep smiling, and enjoy your day to the fullest 🎂🎉
+</div>
+
+</div>
+
+<script>
+
+/* play music */
+function playMusic(){
+ document.getElementById("music").play();
+}
+
+/* show paragraph message */
+function showMessage(){
+ document.getElementById("messageBox").style.display="block";
+}
+
+/* background balloons (always) */
+for(let i=0;i<15;i++){
+ let b=document.createElement("div");
+ b.className="balloon";
+ b.style.left=Math.random()*100+"vw";
+ b.style.background="hsl("+Math.random()*360+",70%,60%)";
+ b.style.animationDuration=(3+Math.random()*5)+"s";
+ document.body.appendChild(b);
+}
+
+/* celebration extra balloons */
+function celebrate(){
+ for(let i=0;i<50;i++){
+  let b=document.createElement("div");
+  b.style.width="30px";
+  b.style.height="40px";
+  b.style.borderRadius="50%";
+  b.style.position="absolute";
+  b.style.left=Math.random()*window.innerWidth+"px";
+  b.style.bottom="-50px";
+  b.style.background="hsl("+Math.random()*360+",100%,60%)";
+  b.style.transition="bottom 4s linear";
+  document.body.appendChild(b);
+
+  setTimeout(()=>{b.style.bottom="100vh";},10);
+ }
+}
+
+</script>
+
+</body>
+</html>
